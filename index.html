@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Sanctuary</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .widget-wrapper {
+      width: 100%;
+      max-width: 320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: transparent;
+    }
+
+    .time-card {
+      background: linear-gradient(135deg, #F7F4F0 0%, #EEE9E4 100%);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 16px rgba(60,80,50,0.06), 0 1px 3px rgba(60,80,50,0.03);
+      color: #2d3d25;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(60,80,50,0.06);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .time-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    }
+
+    .time-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(60,80,50,0.08), 0 2px 6px rgba(60,80,50,0.04);
+    }
+
+    .section-label {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      opacity: 0.6;
+      margin-bottom: 12px;
+      font-weight: 500;
+      color: #4a5f3d;
+    }
+
+    .time-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      font-variant-numeric: lining-nums;
+      color: #2d3d25;
+      line-height: 1.1;
+    }
+
+    .date-display {
+      font-size: 10px;
+      opacity: 0.7;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #4a5f3d;
+      text-transform: uppercase;
+    }
+
+    .mantra-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fdfdfb 100%);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 3px 12px rgba(60,80,50,0.05), 0 1px 3px rgba(60,80,50,0.02);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(60,80,50,0.05);
+      transition: all 0.4s ease;
+      min-height: 140px;
+    }
+
+    .mantra-card:hover {
+      box-shadow: 0 5px 18px rgba(60,80,50,0.07), 0 2px 6px rgba(60,80,50,0.03);
+    }
+
+    .mantra-icon {
+      font-size: 28px;
+      text-align: center;
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .mantra-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #2d3d25;
+      font-weight: 400;
+      text-align: center;
+      opacity: 1;
+    }
+
+    .sanctuary-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fdfdfb 100%);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 3px 12px rgba(60,80,50,0.05), 0 1px 3px rgba(60,80,50,0.02);
+      border: 1px solid rgba(60,80,50,0.05);
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .sanctuary-card:hover {
+      box-shadow: 0 5px 18px rgba(60,80,50,0.07), 0 2px 6px rgba(60,80,50,0.03);
+    }
+
+    .sanctuary-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #2d3d25;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .sanctuary-subtitle {
+      font-size: 11px;
+      color: #6b8259;
+      opacity: 0.8;
+      letter-spacing: 1px;
+      font-weight: 400;
+    }
+
+    .streak-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fdfdfb 100%);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 3px 12px rgba(60,80,50,0.05), 0 1px 3px rgba(60,80,50,0.02);
+      border: 1px solid rgba(60,80,50,0.05);
+      transition: all 0.4s ease;
+      margin-bottom: 12px;
+    }
+
+    .streak-card:hover {
+      box-shadow: 0 5px 18px rgba(60,80,50,0.07), 0 2px 6px rgba(60,80,50,0.03);
+    }
+
+    .streak-label {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #6b8259;
+      margin-bottom: 14px;
+      font-weight: 500;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .streak-display {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .streak-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 400;
+      color: #2d3d25;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .streak-text {
+      font-size: 11px;
+      color: #4a5f3d;
+      letter-spacing: 0.5px;
+      font-weight: 400;
+    }
+
+    .streak-text span {
+      color: #6b8259;
+      font-weight: 600;
+    }
+
+    .check-in-btn {
+      background: linear-gradient(135deg, #6b8259 0%, #5d7150 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(60,80,50,0.15);
+      width: 100%;
+    }
+
+    .check-in-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(60,80,50,0.25);
+    }
+
+    .check-in-btn:active {
+      transform: translateY(0);
+    }
+
+    .check-in-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .check-in-message {
+      text-align: center;
+      font-size: 11px;
+      color: #6b8259;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .check-in-message.visible {
+      opacity: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mantra-text {
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @media (max-width: 340px) {
+      .widget-wrapper {
+        max-width: 100%;
+        padding: 10px;
+      }
+      
+      .time-display {
+        font-size: 42px;
+      }
+    }
+
+    .widget-wrapper::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .widget-wrapper::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .widget-wrapper::-webkit-scrollbar-thumb {
+      background: rgba(60,80,50,0.2);
+      border-radius: 4px;
+    }
+  </style>
+ </head>
+ <body>
+  <div class="widget-wrapper">
+   <div class="time-card">
+    <div class="section-label" id="timeLabel">Today</div>
+    <div class="time-display" id="timeDisplay">00:00</div>
+    <div class="date-display" id="dateDisplay">Loading...</div>
+   </div>
+
+   <div class="mantra-card">
+    <div class="mantra-icon">🌿</div>
+    <div class="mantra-text" id="mantraText">Loading...</div>
+   </div>
+
+   <div class="sanctuary-card">
+    <div class="sanctuary-message" id="sanctuaryMessage">
+     Your Kitchen, Your Sanctuary
+    </div>
+    <div class="sanctuary-subtitle">
+     Nourish with intention
+    </div>
+   </div>
+
+   <div class="streak-card">
+    <div class="streak-label" id="streakLabel">Planning Journey</div>
+    <div class="streak-display">
+     <div class="streak-number" id="streakNumber">0</div>
+     <div class="streak-text" id="streakText">Begin your planning practice</div>
+    </div>
+    <button class="check-in-btn" id="checkInBtn">Mark This Week Planned</button>
+    <div class="check-in-message" id="checkInMessage">Week tracked! ✨</div>
+   </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      time_label: "Today",
+      sanctuary_message: "Your Kitchen, Your Sanctuary",
+      streak_label: "Planning Journey"
+    };
+
+    const mantras = [
+      "Cooking is love made visible",
+      "Nourishment begins with intention",
+      "Every meal is an act of self-care",
+      "The kitchen is where memories are seasoned",
+      "Good food is the foundation of genuine happiness",
+      "Planning meals is planning joy",
+      "Cook with your heart, feed your soul",
+      "Gather, nourish, flourish",
+      "Simplicity is the ultimate form of sophistication",
+      "Meal planning is a love letter to your future self",
+      "Create rituals around your table",
+      "Mindful eating begins with mindful planning",
+      "Your kitchen holds infinite possibilities",
+      "Nourish your body, feed your spirit",
+      "The best recipes are made with intention"
+    ];
+
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours().toString().padStart(2, '0');
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      document.getElementById('timeDisplay').textContent = `${hours}:${minutes}`;
+
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+      const dayName = days[now.getDay()];
+      const monthName = months[now.getMonth()];
+      const date = now.getDate();
+
+      document.getElementById('dateDisplay').textContent = `${dayName} · ${monthName} ${date}`;
+    }
+
+    function displayRandomMantra() {
+      const randomMantra = mantras[Math.floor(Math.random() * mantras.length)];
+      document.getElementById('mantraText').textContent = randomMantra;
+    }
+
+    function getWeekStart(date) {
+      const d = new Date(date);
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      const monday = new Date(d.setDate(diff));
+      return monday.toISOString().split('T')[0];
+    }
+
+    function setupCheckIn() {
+      const btn = document.getElementById('checkInBtn');
+      btn.addEventListener('click', () => {
+        markWeekPlanned();
+      });
+      updateStreakUI();
+    }
+
+    function markWeekPlanned() {
+      const thisWeekStart = getWeekStart(new Date());
+      const savedWeek = localStorage.getItem('kitchen_planning_week');
+
+      if (savedWeek === thisWeekStart) {
+        showCheckInMessage("Already tracked! ✨");
+        return;
+      }
+
+      localStorage.setItem('kitchen_planning_week', thisWeekStart);
+      showCheckInMessage("Week tracked! ✨");
+      updateStreakUI();
+    }
+
+    function updateStreakUI() {
+      const thisWeekStart = getWeekStart(new Date());
+      const savedWeek = localStorage.getItem('kitchen_planning_week');
+
+      const btn = document.getElementById('checkInBtn');
+      const streakNum = document.getElementById('streakNumber');
+      const streakText = document.getElementById('streakText');
+
+      if (savedWeek === thisWeekStart) {
+        streakNum.textContent = "1";
+        streakText.innerHTML = "<span>1</span> week planned with intention";
+        btn.textContent = "This Week Planned ✓";
+        btn.disabled = true;
+      } else {
+        streakNum.textContent = "0";
+        streakText.textContent = "Begin your planning practice";
+        btn.textContent = "Mark This Week Planned";
+        btn.disabled = false;
+      }
+    }
+
+    function showCheckInMessage(message) {
+      const messageEl = document.getElementById('checkInMessage');
+      messageEl.textContent = message;
+      messageEl.classList.add('visible');
+      setTimeout(() => {
+        messageEl.classList.remove('visible');
+      }, 2000);
+    }
+
+    function init() {
+      document.getElementById('timeLabel').textContent = defaultConfig.time_label;
+      document.getElementById('sanctuaryMessage').textContent = defaultConfig.sanctuary_message;
+      document.getElementById('streakLabel').textContent = defaultConfig.streak_label;
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      displayRandomMantra();
+      setupCheckIn();
+    }
+
+    init();
+  </script>
+ </body>
+</html>
